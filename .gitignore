@@ -5,6 +5,7 @@ data/
 Pre-Cleanup Copy.ipynb
 
 # Python and Jupyter
+.venv/
 test-run.ipynb
 __pycache__/
 *.pyc

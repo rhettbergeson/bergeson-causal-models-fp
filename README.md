@@ -40,6 +40,16 @@ Or with pip, in a Python 3.11 virtual environment:
 pip install -r requirements.txt
 ```
 
+Or with [uv](https://docs.astral.sh/uv/), which also installs Python 3.11 if you don't have it:
+
+```bash
+uv venv --python 3.11
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+uv pip install -r requirements.txt
+```
+
+pip and uv install the same pinned versions from PyPI; the reported results used the conda-forge builds.
+
 Key package versions used for the reported results:
 
 | Package | Version |
@@ -53,7 +63,7 @@ Key package versions used for the reported results:
 | doubleml | 0.11.4 |
 | matplotlib | 3.11.2 |
 
-The data have about 14 million rows. The results were produced on an Apple M4 Max laptop with 64 GB of RAM. [TODO: add the memory needed, once the test run on a 32 GB machine confirms it.]
+The data have about 14 million rows. A full run, set up with uv from a fresh clone, worked on a machine with 32 GB of RAM.
 
 ## Data
 
@@ -69,7 +79,7 @@ The dataset is licensed CC BY-NC-SA 4.0. It is not included in this repository.
 1. Open `bergeson-criteo-project.ipynb` in Jupyter with the environment above, from the repository root (the notebook uses relative paths such as `data/` and `outputs/`).
 2. Run **Kernel → Restart & Run All**.
 
-By default the notebook **loads the saved results** in `outputs/tables/` for its long-running steps instead of recomputing them, so a full run takes about [confirm] minutes. Everything else, including the 2SLS estimates, the propensity and outcome models, and the regression adjustment, IPW, and AIPW estimates, is recomputed on every run. All randomness uses fixed seeds (`SEED = 42`), so a rerun reproduces the saved results.
+By default the notebook **loads the saved results** in `outputs/tables/` for its long-running steps instead of recomputing them, so a full run takes about 15 minutes on a 32 GB machine. Everything else, including the 2SLS estimates, the propensity and outcome models, and the regression adjustment, IPW, and AIPW estimates, is recomputed on every run. All randomness uses fixed seeds (`SEED = 42`), so a rerun reproduces the saved results.
 
 ### Recomputing the long-running steps
 
@@ -95,7 +105,7 @@ The three cluster bootstraps (200 replicates each) have no flag. Each saves repl
 | Appendix C | Conversions | `bootstrap_draws_conversion.csv` |
 | Appendix D | e(X) groups | `bootstrap_draws_groups.csv` |
 
-**Approximate run times** (Apple Silicon Mac):
+**Approximate run times:**
 - Each DML fit: about 11 to 22 minutes on the full targeted group (less within the Appendix D groups). Recomputing every DML step means 8 full fits, 5 smaller fits within the Appendix D groups, and the learner search.
 - Each bootstrap replicate: about 4 seconds for the main bootstrap, so about 15 minutes for 200.
 - Sensitivity benchmarks (B.5): a few seconds each.
@@ -141,6 +151,10 @@ Appendices: **A** double machine learning, **B** robustness (gap uncertainty, tr
 
 - Diemert, E., Betlei, A., Renaudin, C., & Amini, M.-R. (2018). A Large Scale Benchmark for Uplift Modeling. *Proceedings of the AdKDD and TargetAd Workshop, KDD 2018.*
 - Diemert, E., Betlei, A., Renaudin, C., Amini, M.-R., Gregoir, T., & Rahier, T. (2021). A Large Scale Benchmark for Individual Treatment Effect Prediction and Uplift Modeling. arXiv:2111.10106.
+
+## License
+
+The code is released under the MIT License (see `LICENSE`). The dataset is not included and keeps Criteo's own license (CC BY-NC-SA 4.0).
 
 ## AI disclosure
 
