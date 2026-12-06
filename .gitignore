@@ -1,0 +1,14 @@
+# Data: download separately (see README)
+data/
+
+# Working copy kept outside the repository
+Pre-Cleanup Copy.ipynb
+
+# Python and Jupyter
+test-run.ipynb
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store

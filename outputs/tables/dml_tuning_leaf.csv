@@ -1,0 +1,11 @@
+family,params,log_loss,fold_sd,fit_time_s,target
+"Boosting, tuned (leaf follow-up)","{""min_samples_leaf"": 1000}",0.09861955854379469,0.0006377547090677788,6.7954355875651045,exposure
+"Boosting, tuned (leaf follow-up)","{""min_samples_leaf"": 2000}",0.09863381626575414,0.0006566515368101603,6.696179707845052,exposure
+"Boosting, tuned (leaf follow-up)","{""min_samples_leaf"": 5000}",0.09871747713232981,0.0006867874123274037,6.609009265899658,exposure
+"Boosting, tuned (leaf follow-up)","{""min_samples_leaf"": 10000}",0.09885440255823609,0.0007399877328103184,6.521946350733439,exposure
+"Boosting, tuned (leaf follow-up)","{""min_samples_leaf"": 20000}",0.09920199959745947,0.000689070756291803,5.241380453109741,exposure
+"Boosting, tuned (leaf follow-up)","{""min_samples_leaf"": 1000}",0.08423561480415064,8.249197394236786e-05,6.640707015991211,visit (unexposed)
+"Boosting, tuned (leaf follow-up)","{""min_samples_leaf"": 2000}",0.08423310407383812,9.660860516220791e-05,6.622334639231364,visit (unexposed)
+"Boosting, tuned (leaf follow-up)","{""min_samples_leaf"": 5000}",0.08432193564568118,0.00011539775007512234,6.4702783425649,visit (unexposed)
+"Boosting, tuned (leaf follow-up)","{""min_samples_leaf"": 10000}",0.08448202359652328,0.0001229122382817071,6.239315350850423,visit (unexposed)
+"Boosting, tuned (leaf follow-up)","{""min_samples_leaf"": 20000}",0.08498291244370045,0.00013060229794620567,4.806326627731323,visit (unexposed)

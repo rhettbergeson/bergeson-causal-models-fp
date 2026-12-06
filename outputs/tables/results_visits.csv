@@ -1,0 +1,9 @@
+,,,vs. Adjusted 2SLS (primary),vs. Adjusted 2SLS (primary),vs. Adjusted 2SLS (primary),vs. Unadjusted 2SLS (pre-specified),vs. Unadjusted 2SLS (pre-specified),vs. Unadjusted 2SLS (pre-specified)
+,Estimate (pp),95% CI (pp),Gap (pp),Gap 95% CI (pp),% of naive gap removed,Gap (pp),Gap 95% CI (pp),% of naive gap removed
+Adjusted 2SLS (primary),21.53,20.89 to 22.32,,,,,,
+Unadjusted 2SLS (pre-specified),28.73,28.04 to 29.65,,,,,,
+Naive,37.88,37.73 to 38.02,+16.35,+15.53 to +17.03,0%,+9.15,+8.27 to +9.85,0%
+Regression adjustment,26.47,26.33 to 26.61,+4.95,+4.08 to +5.64,70%,-2.26,-3.18 to -1.55,125%
+IPW,24.98,24.76 to 25.17,+3.46,+2.71 to +4.20,79%,-3.75,-4.70 to -3.00,141%
+AIPW,26.81,26.63 to 26.99,+5.28,+4.48 to +6.01,68%,-1.92,-2.84 to -1.21,121%
+DML,26.62,26.47 to 26.77,+5.09,+4.19 to +5.99,69%,-2.12,-3.08 to -1.15,123%
