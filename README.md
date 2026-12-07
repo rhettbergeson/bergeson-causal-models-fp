@@ -4,7 +4,7 @@ Final project for ADSP 32029 Causal Models in Data Science (University of Chicag
 
 **Question:** what is the causal effect of seeing a display ad on the probability that a user visits the advertiser's website?
 
-**Result:** about **21.5 percentage points** (95% CI 20.9 to 22.3 pp) for users who saw an ad, estimated from a randomized experiment in the Criteo Uplift Prediction dataset (v2.1) with covariate-adjusted two-stage least squares (2SLS). Standard observational methods (regression adjustment, IPW, AIPW, and double machine learning), applied without the experiment, remove most of the selection bias but still overstate the effect by 3.5 to 5.3 pp.
+**Result:** about **21.5 percentage points** (95% CI 20.9 to 22.3 pp) for users who saw an ad, estimated from a randomized experiment in the Criteo Uplift Prediction dataset (v2.1) with covariate-adjusted two-stage least squares (2SLS). Standard observational methods (regression adjustment, IPW, AIPW, and double machine learning), applied without the experiment, give estimates 3.5 to 5.3 pp above the experimental estimate, against 16.4 pp for a naive comparison with no adjustment.
 
 This repository reproduces every number, table, and figure in the report.
 
@@ -115,8 +115,6 @@ Long-running cells print their progress, and every saved file is written as soon
 
 ## Where the report's figures and tables come from
 
-[TODO before submission: confirm this table against the final report's figure and table numbers.]
-
 | Report | Notebook section | File |
 |---|---|---|
 | Figure 1 | 2.5 | `outputs/figures/eda_1_design.png` |
@@ -125,10 +123,9 @@ Long-running cells print their progress, and every saved file is written as soon
 | Figure 4 | (not generated) | Causal diagram, drawn for the project proposal |
 | Figure 5 | Section 5 (headline figure) | `outputs/figures/headline_visits.png` |
 | Figure 6 | Appendix D | `outputs/figures/heterogeneity_by_ps_group.png` |
-| Figure 7 | Appendix B.5 | `outputs/figures/aipw_sensitivity.png` |
 | Table 1 | Appendix E | `outputs/tables/results_visits.csv` |
 
-The notebook also saves propensity diagnostics (`ps_overlap.png`, `ps_calibration.png`), IPW weight diagnostics (`ipw_weights.png`), the balance plot after weighting (`balance_love_plot.png`), a version of the headline figure with every estimator (`results_headline.png`), and the conversion results (`results_conversion.csv`).
+The notebook also saves propensity diagnostics (`ps_overlap.png`, `ps_calibration.png`), IPW weight diagnostics (`ipw_weights.png`), the balance plot after weighting (`balance_love_plot.png`), the sensitivity contour for AIPW (`aipw_sensitivity.png`, Appendix B.5), a version of the headline figure with every estimator (`results_headline.png`), and the conversion results (`results_conversion.csv`).
 
 ## Notebook structure
 
