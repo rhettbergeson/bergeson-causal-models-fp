@@ -1,4 +1,4 @@
-"""Weighted re-implementation of the Sections 3-5 estimators, for the robustness and extension analyses.
+"""Weighted re-implementation of the Sections 3-4 estimators, for the robustness and extension analyses.
 
 One Engine holds every user as a design matrix [1, standardized f0-f11, treatment, exposure, visit] and
 re-estimates, under any row weights (bootstrap counts, subset indicators, or 1):
@@ -98,7 +98,7 @@ class Engine:
     def fast_estimates(self, w, trim, D=None, extra=None, e=None, beta0=None, with_iv=True, y=None):
         """Naive, RA, IPW, AIPW (and both 2SLS benchmarks) for outcome y (default: visit) on the population
         `trim`, with row weights w. Refits the propensity model on the untrimmed treatment group (as in
-        Section 4) unless e is given, and the linear outcome model on trimmed unexposed users (as in Section 5)."""
+        Section 4) unless e is given, and the linear outcome model on trimmed unexposed users (as in Section 4)."""
         D = self.d if D is None else D
         y = self.y if y is None else y
         out = {}
